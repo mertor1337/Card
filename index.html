@@ -1,1 +1,61 @@
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом!</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#1b2845,#0b132b);font-family:Arial,sans-serif;overflow:hidden;color:#fff}
+.card{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);padding:30px 20px;border-radius:24px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);max-width:320px;width:85%;z-index:2}
+h1{color:#ffd166;font-size:24px;margin:0 0 10px}
+p{color:#e0e1dd;font-size:15px;line-height:1.4;margin:0 0 20px}
+.timer{display:flex;justify-content:center;gap:10px;margin-bottom:15px}
+.box{background:rgba(0,0,0,.3);padding:10px;border-radius:12px;min-width:50px}
+.num{font-size:22px;font-weight:bold;color:#ff6b6b}
+  .lbl{font-size:11px;color:#a9bcd0;margin-top:4px}
+.snow{position:fixed;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+</style>
+</head>
+  <body>
+<div class="card">
+<div style="font-size:40px">🎄</div>
+<h1>С Новым годом! 🎅</h1>
+<p>Пусть этот год принесёт много счастья и тепла. Я очень жду нашей встречи!</p>
+<div style="font-size:13px;color:#ffd166;margin-bottom:8px">До встречи 15 января осталось:</div>
+<div class="timer" id="timer">
+<div class="box"><div class="num" id="d">0</div><div class="lbl">дней</div></div>
+<div class="box"><div class="num" id="h">0</div><div class="lbl">часов</div></div>
+<div class="box"><div class="num" id="m">0</div><div class="lbl">минут</div></div>
+<div class="box"><div class="num" id="s">0</div><div class="lbl">секунд</div></div>
+</div>
+</div>
+<script>
+for(let i=0;i<30;i++){
+let s=document.createElement('div');
+s.className='snow';s.innerHTML='❄';
+s.style.left=Math.random()*100+'vw';
+s.style.animationDuration=(3+Math.random()*5)+'s';
+s.style.animationDelay=Math.random()*5+'s';
+s.style.fontSize=(10+Math.random()*14)+'px';
+document.body.appendChild(s);
+}
+let target = new Date(new Date().getFullYear() + "-01-15T12:00:00").getTime();
+if (target < Date.now()) {
+target = new Date((new Date().getFullYear() + 1) + "-01-15T12:00:00").getTime();
+}
+setInterval(()=>{
+let diff = target - Date.now();
+if(diff < 0) diff = 0;
+let d = Math.floor(diff / (1000*60*60*24));
+let h = Math.floor((diff / (1000*60*60)) % 24);
+let m = Math.floor((diff / (1000*60)) % 60);
+let s = Math.floor((diff / 1000) % 60);
+document.getElementById('d').innerText = d;
+document.getElementById('h').innerText = h;
+document.getElementById('m').innerText = m;
+document.getElementById('s').innerText = s;
+}, 1000);
+</script>
+</body>
+</html>
